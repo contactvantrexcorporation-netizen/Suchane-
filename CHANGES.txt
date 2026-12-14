@@ -1,0 +1,82 @@
+SUCHANE 2.1 - what changed
+
+READING
+- Story screen now has a "Read full story" button (opens the publisher's page) and "Copy link".
+  Before, every live story showed the same placeholder "sample content" text.
+- Real photos on cards, the story page and Short news (emoji block shows while loading / if none).
+- Text size (Aa) is remembered and no longer jumps you back to the top.
+- Sharing now includes the story link.
+- Home list is compact (title + small photo) so you see more stories per screen.
+
+HOME SCREEN
+- Search box and category chips stay on screen while you scroll the list.
+- Search looks in title, summary and source; has a clear (x) button; keyboard Search key closes the keyboard.
+- Coming back from a story keeps your scroll position and search text (it used to reset).
+- Panchanga card is collapsed by default (tap to open) so news is not pushed down.
+- District button now works: it loads news for that district. "Show all stories" button on empty results.
+- Status line: Loading / Updated 3 min ago / Couldn't update (tap to retry). Tap it to refresh.
+- "Load more stories" button (the news service returns 10 at a time).
+- Last news is saved on the phone: the app opens instantly and works offline.
+- Category chips work for live news (Sports, World, Business, Entertainment, Tech, Health, Local).
+
+SAVED STORIES
+- Star button on every card. Saved stories are stored in full, so they still open after the feed refreshes
+  (before, saved live stories broke when news updated).
+
+LIVE CRICKET (new in this build)
+- Cricket tab now shows real matches from CricAPI (cricketdata.org): Live / Upcoming / Results with counts,
+  team scores, status line ("India won by 6 wickets"), venue and start time in your local time.
+- It refreshes every 2 minutes while the Cricket tab is open (and never in the background), because the free
+  plan allows only about 100 requests a day. Tap "Updated ..." to refresh by hand.
+- Last scores are saved on the phone, so the tab opens instantly and works offline.
+- Opens on the most useful tab: Live if any match is on, otherwise Upcoming.
+- Without a key (or before the first load) the old sample scores show, labelled "Sample".
+
+HONESTY / CLARITY
+- Markets and Panchanga are fixed sample data; they carry a "Sample" label.
+
+OTHER
+- Changing language now reloads the news in that language straight away.
+- Faster start for returning users (splash 0.7s instead of 1.3s).
+- Bottom bar shows a marker on the active tab; buttons have spoken labels for TalkBack.
+- Panchanga labels, magazine headings and new messages are translated for Kannada and Hindi.
+  Other languages show these new lines in English until you add them to their lang file.
+- News API key moved out of the code into local.properties.
+
+v2.2 - Language update
+- Whole app now follows the selected language: market names, Panchanga, Rahu/Gulika/Yama kaal,
+  rashi names, district names, cricket labels and dates (date format uses the app language).
+- 62 new strings added to all 14 language files (en, hi, kn, ta, te, ml, mr, bn, gu, or, pa, ur, bho, as).
+  Translations other than English, Hindi and Kannada need review by a native speaker.
+- Live content (news, cricket team names and match status) arrives from the APIs in the API's own language.
+  News API has no Odia, Bhojpuri or Assamese, so those show English news with a note.
+
+v2.2 - Typography
+- Poppins only, now using all four weights (Regular, Medium, SemiBold, Bold) with a size-based type scale:
+  large headlines Bold and tight, titles SemiBold, body Regular with roomier lines, small labels Medium with letter spacing.
+
+v2.2 - AI pictures and links
+- Every story now has a picture: the publisher's photo when there is one, otherwise an AI-generated illustration
+  (image.pollinations.ai, no key) marked with an "AI image" tag. Set AI_IMAGES_ALWAYS = true in Data.java to use AI for every story.
+- Every story has a link: the publisher's page, or a news search for the headline when there is none.
+
+v2.2 - Translated feed (optional)
+- server/build_feed.py + .github/workflows/feed.yml: fetch news, translate/rewrite with Claude in 14 languages,
+  write an image prompt, publish feed/<lang>.json. See server/README.md.
+- App: set FEED_URL in local.properties and news comes from the feed in the selected language
+  (district filter works too). Empty FEED_URL = read newsdata.io directly as before.
+
+v2.2 - Sports section
+- The Cricket tab is now "Sports" (named in every language). Layout follows the cricket score-site pattern:
+  match ticker strip, Live / Upcoming / Results / News tabs, format chips (All, T20, ODI, Test, T10, 100-Balls),
+  Teams filter, match cards with venue, local start time and status, a Commentary link and a "More live scores" link.
+- News tab shows the Sports stories from the news feed. Match data is still CricAPI (cricket only).
+
+v2.2 - More sports
+- Sports screen has a sport picker: Cricket, Football, Tennis, Basketball, Motorsport, Golf.
+- Cricket keeps CricAPI. Other sports get Live / Upcoming / Results from TheSportsDB (SportsDb.java; today and tomorrow)
+  plus a News tab filtered from the news feed. Set SPORTS_KEY in local.properties (empty = the free test key 123).
+
+v2.2 - Football from API-Football
+- Football scores come from API-Football (api-sports.io) when FOOTBALL_KEY is set in local.properties
+  (free plan: 100 requests a day). If it refuses a request, TheSportsDB is used instead.
